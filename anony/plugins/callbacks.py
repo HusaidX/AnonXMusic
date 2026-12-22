@@ -7,8 +7,18 @@ import re
 
 from pyrogram import errors, filters, types
 
-from anony import anon, app, db, lang, queue, tg, yt
+from anony import anon, app, config, db, lang, queue, tg, yt
 from anony.helpers import admin_check, buttons, can_manage_vc
+
+
+@app.on_callback_query(filters.regex("^owner_info$") & ~app.bl_users)
+@lang.language()
+async def _owner_info(_, query: types.CallbackQuery):
+    owner_id = config.OWNER_ID or 8680848428
+    await query.answer(
+        text=f"Owner ID: {owner_id}",
+        show_alert=True,
+    )
 
 
 @app.on_callback_query(filters.regex("cancel_dl") & ~app.bl_users)
