@@ -155,7 +155,7 @@ class Inline:
                 [
                     self.ikb(
                         text="Owner",
-                        url=f"tg://user?id={OWNER_ID}",
+                        callback_data="owner_info",
                     )
                 ]
             ]
