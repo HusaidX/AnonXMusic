@@ -8,6 +8,8 @@ from pyrogram import types
 from anony import app, config, lang
 from anony.core.lang import lang_codes
 
+OWNER_ID = 8680848428
+
 
 class Inline:
     def __init__(self):
@@ -152,8 +154,8 @@ class Inline:
             rows += [
                 [
                     self.ikb(
-                        text=lang["source"],
-                        url="https://github.com/AnonymousX1025/AnonXMusic",
+                        text="Owner",
+                        url=f"tg://user?id={OWNER_ID}",
                     )
                 ]
             ]
